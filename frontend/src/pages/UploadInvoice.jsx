@@ -9,6 +9,9 @@ import {
   LoaderCircle
 } from "lucide-react";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
+
 const UploadInvoice = () => {
   const [files, setFiles] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -73,9 +76,9 @@ const UploadInvoice = () => {
 
     try {
       const endpoint =
-        files.length === 1
-          ? "http://localhost:8080/api/invoices/upload-and-extract"
-          : "http://localhost:8080/api/invoices/upload-multiple";
+  files.length === 1
+    ? `${API_BASE_URL}/invoices/upload-and-extract`
+    : `${API_BASE_URL}/invoices/upload-multiple`;
 
       const response = await fetch(endpoint, {
         method: "POST",
